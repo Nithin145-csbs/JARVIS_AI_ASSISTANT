@@ -6,11 +6,11 @@ A small animated floating orb for personal productivity. Single-click to record 
 
 ## 1. Install on Windows
 
-Recommended: Windows 11 or Windows 10 version 2004+, 64-bit Python 3.11, at least 8 GB RAM (16 GB preferable), microphone, and sufficient free disk space for models. Internet is needed for setup and cloud mode. A GPU is not required but local answers can be slow on CPU.
+Recommended: Windows 11 or Windows 10 version 2004+, 64-bit Python 3.11 or 3.12, at least 8 GB RAM (16 GB preferable), microphone, and sufficient free disk space for models. Internet is needed for setup and cloud mode. A GPU is not required but local answers can be slow on CPU.
 
 1. Clone this repository or extract the entire ZIP (including the `jarvis/` folder) into a normal local folder, e.g. `C:\JARVIS`.
-2. Install Python 3.11 (64-bit) from https://www.python.org/downloads/ and enable the Python launcher.
-3. Double-click `setup.bat`. It creates an isolated `.venv` and installs the dependencies.
+2. Use 64-bit Python 3.11 or 3.12. If neither is installed, get Python from https://www.python.org/downloads/ and enable the Python launcher or select “Add Python to PATH”.
+3. Double-click `setup.bat`. It creates an isolated `.venv` and installs the dependencies. If an old `.venv` points to a removed Python, rename it to `.venv-old` first. This does not touch your JARVIS settings or document index.
 4. Install Ollama for Windows from https://ollama.com/download/windows. Start Ollama. Open PowerShell and run:
 
    ```powershell
@@ -76,7 +76,7 @@ JARVIS/
     voice.py              Recording, transcription, speech and optional wake word
     windows.py            Capture privacy, hotkey, allowlisted app actions
     ui.py                 Floating orb, chat panel, settings, background workers
-  tests/test_core.py      Unit tests
+  tests/                  Launcher and original feature tests
   requirements.txt        Main dependencies
   requirements-wake.txt   Optional wake-word dependencies
   setup.bat               Install dependencies
@@ -91,7 +91,7 @@ Architecture: voice / text / user-selected reference → assistant controller �
 
 To start when you sign in: press Win+R, enter `shell:startup`, then create a shortcut to `start.bat` in that folder. Remove the shortcut to disable auto-start. No automatic startup change is made by this application.
 
-`build_exe.bat` provides an experimental PyInstaller build in `dist\JARVIS`. This has not been tested on Windows; run from `start.bat` if packaging fails. For this checkout, use the source launcher. The existing root-level `JARVIS.exe` is not part of the source startup test.
+`build_exe.bat` provides an experimental PyInstaller build in `dist\JARVIS`. This has not been tested on Windows; run from `start.bat` if packaging fails. For this checkout, use the source launcher. The existing root-level `JARVIS.exe` is an older build and is not tested here. A new packaged build needs the entire `dist\JARVIS` folder, including `_internal`, not just the EXE.
 
 ## 6. Testing and known limitations
 
