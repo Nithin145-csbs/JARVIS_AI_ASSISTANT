@@ -8,7 +8,7 @@ A small animated floating orb for personal productivity. Single-click to record 
 
 Recommended: Windows 11 or Windows 10 version 2004+, 64-bit Python 3.11, at least 8 GB RAM (16 GB preferable), microphone, and sufficient free disk space for models. Internet is needed for setup and cloud mode. A GPU is not required but local answers can be slow on CPU.
 
-1. Extract the entire ZIP into a normal local folder, e.g. `C:\JARVIS`.
+1. Clone this repository or extract the entire ZIP (including the `jarvis/` folder) into a normal local folder, e.g. `C:\JARVIS`.
 2. Install Python 3.11 (64-bit) from https://www.python.org/downloads/ and enable the Python launcher.
 3. Double-click `setup.bat`. It creates an isolated `.venv` and installs the dependencies.
 4. Install Ollama for Windows from https://ollama.com/download/windows. Start Ollama. Open PowerShell and run:
@@ -71,6 +71,7 @@ No microphone recording is saved by this application. Screen snapshots stay in m
 JARVIS/
   main.py                 Entry point
   jarvis/
+    __init__.py           Python package marker
     core.py               AI connectors, retrieval and document utilities
     voice.py              Recording, transcription, speech and optional wake word
     windows.py            Capture privacy, hotkey, allowlisted app actions
@@ -90,7 +91,7 @@ Architecture: voice / text / user-selected reference â†’ assistant controller â†
 
 To start when you sign in: press Win+R, enter `shell:startup`, then create a shortcut to `start.bat` in that folder. Remove the shortcut to disable auto-start. No automatic startup change is made by this application.
 
-`build_exe.bat` provides an experimental PyInstaller build in `dist\JARVIS`. This has not been tested on Windows; run from `start.bat` if packaging fails. The ZIP contains source code, not a prebuilt EXE, API key or downloaded models.
+`build_exe.bat` provides an experimental PyInstaller build in `dist\JARVIS`. This has not been tested on Windows; run from `start.bat` if packaging fails. For this checkout, use the source launcher. The existing root-level `JARVIS.exe` is not part of the source startup test.
 
 ## 6. Testing and known limitations
 
@@ -100,7 +101,7 @@ Run from the project folder:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The core tests use fake model responses and temporary files. Syntax and core tests were checked in a Linux environment; Windows GUI, global hotkey, microphone, wake word, live API calls, capture exclusion and packaging require testing on your own Windows system. If an error occurs, the conversation panel should display details. This is a functional prototype source package, not a fully validated production application.
+The tests check source launcher dispatch and the offline knowledge index using a temporary database. No network credentials or model downloads are needed for those checks. Windows GUI, global hotkey, microphone, wake word, live API calls, capture exclusion and packaging require testing on your own Windows system. If an error occurs, the conversation panel should display details. This is a functional prototype source package, not a fully validated production application.
 
 Document handling is text extraction and draft export. It is not an Office editor: no native XLSX/PPTX creation, complex layout-preserving edits, OCR, image editing or arbitrary computer-control agent. PDF extraction works only for selectable text, spreadsheet extraction is capped to 20 sheets, 500 rows and 40 columns per sheet, file extraction to 300,000 characters and each request's reference context to 24,000 characters. Knowledge retrieval is keyword/BM25 rather than embedding-based. Answers depend on the selected model and may contain mistakes. Wake word and Windows text-to-speech quality depend on local hardware and installed voices.
 
